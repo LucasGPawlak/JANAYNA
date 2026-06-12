@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nossa Jornada — Jogo de Plataforma</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="game-wrapper">
+
+    <!-- HUD: contadores de fase e tentativas -->
+    <div id="hud">
+      <div class="hud-item">Fase: <span id="hud-fase">1</span> / 4</div>
+      <div class="hud-item">Tentativas: <span id="hud-tentativas">0</span></div>
+      <button id="btn-musica" title="Ligar/desligar música">🔈</button>
+    </div>
+
+    <!-- Canvas principal do jogo -->
+    <canvas id="gameCanvas" width="960" height="540"></canvas>
+
+    <!-- Tela inicial -->
+    <div id="tela-inicial" class="overlay">
+      <div class="painel">
+        <h1>Nossa Jornada</h1>
+        <p class="subtitulo">Uma aventura de plataforma em 4 fases</p>
+        <div class="controles">
+          <h2>Controles</h2>
+          <p>⬅️ ➡️ — Mover</p>
+          <p>⬆️ ou ESPAÇO — Pular</p>
+        </div>
+        <button id="btn-iniciar" class="botao-principal">Iniciar Jornada</button>
+      </div>
+    </div>
+
+    <!-- Tela de transição entre fases (NPC / palavra-chave da fase) -->
+    <div id="tela-fase-completa" class="overlay escondido">
+      <div class="painel">
+        <h2 id="titulo-fase-completa">Fase Concluída!</h2>
+        <div id="conteudo-fase-completa"></div>
+        <button id="btn-proxima-fase" class="botao-principal">Continuar</button>
+      </div>
+    </div>
+
+    <!-- Tela final -->
+    <div id="tela-final" class="overlay escondido">
+      <div class="painel painel-final">
+        <h1>🎉 Parabéns meu amor! 🎉</h1>
+        <p id="mensagem-final">
+          Cada desafio vencido nos trouxe até aqui.<br>
+          Obrigado por tudo meu amor, te amo minha princesa!!! ❤️
+          Muito obrigado por ter me apresentado essa família incrível, obrigado por ter me feito pai, obrigado por sempre me fazer ser melhor a cada dia.
+        </p>
+        <button id="btn-reiniciar" class="botao-principal">Jogar Novamente</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

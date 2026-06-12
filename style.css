@@ -1,0 +1,197 @@
+/* ===========================================================
+   ESTILO GERAL
+   =========================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Trebuchet MS', 'Segoe UI', Verdana, sans-serif;
+  background: linear-gradient(135deg, #2b2d42, #4a4e69);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+/* ===========================================================
+   CONTAINER DO JOGO
+   =========================================================== */
+#game-wrapper {
+  position: relative;
+  width: 960px;
+  max-width: 100%;
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 960 / 540;
+  background: #87ceeb;
+  border: 4px solid #2b2d42;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  image-rendering: pixelated;
+}
+
+/* ===========================================================
+   HUD (contadores)
+   =========================================================== */
+#hud {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  gap: 10px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.hud-item {
+  background: rgba(43, 45, 66, 0.75);
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+#btn-musica {
+  pointer-events: all;
+  margin-left: auto;
+  background: rgba(43, 45, 66, 0.75);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  width: 38px;
+  height: 32px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#btn-musica:hover {
+  background: rgba(43, 45, 66, 0.95);
+}
+
+/* ===========================================================
+   OVERLAYS (telas inicial, transição, final)
+   =========================================================== */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(20, 22, 34, 0.78);
+  border-radius: 12px;
+  z-index: 10;
+  transition: opacity 0.4s ease;
+}
+
+.overlay.escondido {
+  display: none;
+}
+
+.painel {
+  background: #fff;
+  border-radius: 16px;
+  padding: 28px 36px;
+  text-align: center;
+  max-width: 90%;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  animation: aparecer 0.35s ease;
+}
+
+@keyframes aparecer {
+  from { transform: scale(0.85); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+
+.painel h1 {
+  color: #2b2d42;
+  font-size: 32px;
+  margin-bottom: 6px;
+}
+
+.painel h2 {
+  color: #2b2d42;
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.subtitulo {
+  color: #6b7280;
+  margin-bottom: 18px;
+  font-size: 15px;
+}
+
+.controles {
+  background: #f1f5f9;
+  border-radius: 10px;
+  padding: 12px 20px;
+  margin-bottom: 20px;
+}
+
+.controles h2 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.controles p {
+  font-size: 14px;
+  color: #374151;
+  margin: 4px 0;
+}
+
+.botao-principal {
+  background: linear-gradient(135deg, #f77f00, #ffb703);
+  color: #2b2d42;
+  border: none;
+  padding: 12px 32px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(247, 127, 0, 0.4);
+  transition: transform 0.15s ease;
+}
+
+.botao-principal:hover {
+  transform: translateY(-2px) scale(1.03);
+}
+
+.botao-principal:active {
+  transform: translateY(0) scale(0.98);
+}
+
+#conteudo-fase-completa {
+  font-size: 15px;
+  color: #374151;
+  margin-bottom: 18px;
+  line-height: 1.5;
+}
+
+.painel-final p {
+  font-size: 16px;
+  color: #374151;
+  margin: 14px 0 22px;
+  line-height: 1.6;
+}
+
+/* Texto grande de destaque (BUNGE / REALIZE LUNA) dentro do painel de transição */
+.palavra-destaque {
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  margin: 10px 0;
+  background: linear-gradient(135deg, #f77f00, #d62828);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
